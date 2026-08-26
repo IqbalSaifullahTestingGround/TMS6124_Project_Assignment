@@ -1,0 +1,23 @@
+IMAGE OPTIMISATION EVIDENCE
+===========================
+
+Website asset: pickleball-mark.svg
+Format selected: SVG (vector)
+Reason: The logo is simple geometric artwork. SVG stays sharp at different screen sizes and avoids an unnecessarily large raster image.
+
+Before optimisation file:
+  evidence/optimisation/pickleball-mark-before.svg
+  Size: 831 bytes
+
+Optimised website file:
+  images/pickleball-mark.svg
+  Size: 514 bytes
+
+Optimisation applied:
+- Removed XML declaration and non-essential comments.
+- Removed indentation and unnecessary whitespace.
+- Shortened #ffffff to #fff.
+- Combined repeated green circle fills into one SVG group.
+- Kept the same 240 x 240 viewBox for scalable rendering.
+
+For final submission evidence, screenshot the before/after file properties or this folder together with the live rendered logo.

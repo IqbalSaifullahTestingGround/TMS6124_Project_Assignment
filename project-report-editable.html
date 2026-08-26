@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TMS6124 Pickleball Project Report</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:40px auto;line-height:1.5;color:#222}h1,h2{color:#145f3c}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #bbb;padding:8px;text-align:left}.box{border:1px dashed #999;padding:22px;margin:14px 0;color:#666;background:#fafafa}.small{font-size:13px;color:#666}code{background:#f2f2f2;padding:2px 4px}.page{page-break-before:always}@media print{body{margin:0;max-width:none}.page{page-break-before:always}}
+</style>
+</head>
+<body>
+<h1>TMS6124 Web Authoring - Pair Project Report</h1>
+<h2>XML DOM CRUD-Based Pickleball Tournament Management System</h2>
+<p><strong>Team Name:</strong> ____________________<br><strong>Student 1:</strong> ____________________ &nbsp; <strong>Matric:</strong> ____________________<br><strong>Student 2:</strong> ____________________ &nbsp; <strong>Matric:</strong> ____________________<br><strong>Live URL:</strong> ____________________</p>
+
+<h2>Project Overview</h2>
+<p>This project implements a responsive Pickleball Tournament Management System for the Sarawak Inter-Club Pickleball Championship 2026. The project uses XML as the structured data source and JavaScript XML DOM as the main data-manipulation mechanism. The completed prototype includes tournament information, player management, match schedules, public results, XML serialization and persistence, two CSS themes, accessibility-focused controls, image optimisation, and web-publishing preparation.</p>
+
+<h2>Task 1 - XML Data Model and Parsing</h2>
+<p>The file <code>xml/pickleball.xml</code> contains one root element, tournament information, five clubs, five competition categories, 24 player records and 12 match/schedule records. Player IDs and Match IDs are unique. JavaScript loads the XML using <code>fetch()</code>, then converts the XML text into an in-memory XML DOM using <code>DOMParser</code>. Dashboard, player and match information is read from this DOM rather than duplicated in HTML.</p>
+<div class="box">Insert Screenshot: Original XML + Dashboard showing parsed data.</div>
+
+<h2>Task 2 - XML DOM CRUD Operations</h2>
+<p>CREATE appends a new <code>&lt;Player&gt;</code> node under <code>&lt;Players&gt;</code>. READ displays, searches and filters player XML nodes. UPDATE changes child elements of the selected player node. DELETE removes the selected player node after a confirmation dialog. The user interface refreshes from the current XML DOM after every CRUD operation.</p>
+<div class="box">Insert Screenshots: CREATE, READ/filter, UPDATE and DELETE evidence.</div>
+
+<h2>Task 3 - Serialize and Persist / Save Updated XML</h2>
+<p>The project uses <code>XMLSerializer</code> to convert the current XML DOM back into XML text. The Data Tools page provides a visible Download Updated XML function that saves <code>pickleball_updated.xml</code>. An Import Saved XML control allows the exported XML to be parsed again, demonstrating that changes can be preserved. Browser localStorage is also used as a convenience autosave, while downloadable updated XML remains the main persistence evidence. A sample <code>xml/pickleball_updated.xml</code> is included in the submission folder.</p>
+<p>An additional Excel export generates <code>Pickleball_Tournament_Data.xlsx</code> from the current XML DOM, with Tournament Info, Players and Matches worksheets.</p>
+<div class="box">Insert Screenshots: XMLSerializer preview, downloaded XML opened/reloaded, optional Excel export.</div>
+
+<h2>Task 4 - Responsive Web Interface and Usability</h2>
+<p>The interface uses semantic HTML5 with labelled inputs, native buttons and selects, keyboard-focus styles, status feedback and responsive layouts. Main views are Dashboard, Players, Schedule, Results and Data Tools. Two distinct CSS themes are included: Court Light and Sunrise Rally. CSS media queries adapt the navigation, cards, filters, forms and tables for tablet and mobile widths.</p>
+<div class="box">Insert Screenshots: Court Light desktop, Sunrise Rally, mobile view.</div>
+
+<h2>Task 5 - Validation, Image Optimisation and Publishing</h2>
+<p>The project is prepared for HTML, CSS and accessibility validation after deployment. Final validation screenshots should be captured from the live GitHub Pages URL and stored in <code>evidence/validation-accessibility/</code>. The project logo is an SVG vector asset. The evidence copy is reduced from 831 bytes to 514 bytes by removing non-essential metadata, comments and whitespace while retaining the same scalable artwork. GitHub Pages publishing steps and screenshot guidance are provided in README.txt.</p>
+<div class="box">Insert Screenshots: HTML validation, CSS validation, accessibility result, image optimisation, GitHub Pages deployment/live URL.</div>
+
+<h2>Implementation Summary</h2>
+<table>
+<tr><th>Requirement</th><th>Implementation</th></tr>
+<tr><td>XML data source</td><td>xml/pickleball.xml</td></tr>
+<tr><td>Load and parse</td><td>fetch() + DOMParser</td></tr>
+<tr><td>CRUD</td><td>XML node create/read/update/remove methods</td></tr>
+<tr><td>Refresh interface</td><td>render functions read current XML DOM</td></tr>
+<tr><td>Serialize</td><td>XMLSerializer</td></tr>
+<tr><td>Persist/save</td><td>Download updated XML + import/reload; localStorage extra</td></tr>
+<tr><td>Responsive interface</td><td>Semantic HTML5 + media-query CSS</td></tr>
+<tr><td>Two themes</td><td>style.css + theme2.css switching</td></tr>
+<tr><td>Excel extra</td><td>SheetJS client-side .xlsx export</td></tr>
+</table>
+
+<h2>Partner Contribution Statement</h2>
+<p><strong>Student 1:</strong> __________________________________________________________________________________________</p>
+<p><strong>Student 2:</strong> __________________________________________________________________________________________</p>
+<p>Both partners reviewed the completed project and are able to explain the XML hierarchy, DOM parsing, CRUD operations, serialization, persistence method, responsive design and publishing workflow.</p>
+
+</body>
+</html>

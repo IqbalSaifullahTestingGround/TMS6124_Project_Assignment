@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+======================================================================
+LECTURER / PAIR GUIDE FOR XML DATA
+======================================================================
+ROOT: <PickleballTournament> keeps the whole XML document well-formed with one root.
+
+MAIN SECTIONS
+- <Tournament> : tournament metadata used on dashboard/export.
+- <Clubs>      : allowed clubs; dropdowns are populated from here.
+- <Categories> : allowed competition categories; dropdowns use these values.
+- <Players>    : primary CRUD records. Each <Player> has unique PlayerID attribute.
+- <Matches>    : schedule/result records. Each <Match> has unique MatchID attribute.
+
+WHERE TO CHANGE DATA MANUALLY
+- Add a permanent starter player: add another <Player> inside <Players>.
+- Add a club: add <Club> inside <Clubs>; player form dropdown updates automatically.
+- Add a category: add <Category> inside <Categories>; dropdown updates automatically.
+- Add a match: add <Match> inside <Matches>.
+
+RUNTIME NOTE
+The website normally does NOT edit this physical file directly. fetch()+DOMParser
+loads it into memory as xmlDoc. CRUD changes xmlDoc, then XMLSerializer exports the
+current DOM as pickleball_updated.xml.
+======================================================================
+-->
+<PickleballTournament>
+  <!-- TOURNAMENT METADATA: dashboard summary and Excel Tournament Info sheet. -->
+  <Tournament>
+    <TournamentID>T2026-SWK-01</TournamentID>
+    <TournamentName>Sarawak Inter-Club Pickleball Championship 2026</TournamentName>
+    <Date>2026-09-19</Date>
+    <Venue>UNIMAS Sports Centre, Kota Samarahan</Venue>
+    <Organiser>Sarawak Community Pickleball Council</Organiser>
+  </Tournament>
+
+  <!-- CLUB MASTER LIST: also used to build player Club dropdowns dynamically. -->
+  <Clubs>
+    <Club ClubID="C01"><ClubName>UNIMAS Pickleball Club</ClubName></Club>
+    <Club ClubID="C02"><ClubName>Kuching Pickleball Community</ClubName></Club>
+    <Club ClubID="C03"><ClubName>Samarahan Smashers</ClubName></Club>
+    <Club ClubID="C04"><ClubName>Borneo Paddle Club</ClubName></Club>
+    <Club ClubID="C05"><ClubName>Sentosa Pickleball Crew</ClubName></Club>
+  </Clubs>
+
+  <!-- CATEGORY MASTER LIST: use only assignment-approved competition categories. -->
+  <Categories>
+    <Category>Men Singles</Category>
+    <Category>Women Singles</Category>
+    <Category>Men Doubles</Category>
+    <Category>Women Doubles</Category>
+    <Category>Mixed Doubles</Category>
+  </Categories>
+
+  <!-- PLAYER CRUD DATA: CREATE/READ/UPDATE/DELETE operates directly on these XML nodes. -->
+  <Players>
+    <Player PlayerID="P001"><Name>Adam Firdaus</Name><Club>UNIMAS Pickleball Club</Club><Category>Men Singles</Category><Status>Confirmed</Status><RegistrationFee>35.00</RegistrationFee></Player>
+    <Player PlayerID="P002"><Name>Aina Sofea</Name><Club>UNIMAS Pickleball Club</Club><Category>Women Singles</Category><Status>Confirmed</Status><RegistrationFee>35.00</RegistrationFee></Player>
+    <Player PlayerID="P003"><Name>Daniel Lee</Name><Club>Kuching Pickleball Community</Club><Category>Men Singles</Category><Status>Confirmed</Status><RegistrationFee>35.00</RegistrationFee></Player>
+    <Player PlayerID="P004"><Name>Nur Izzati</Name><Club>Kuching Pickleball Community</Club><Category>Women Singles</Category><Status>Pending</Status><RegistrationFee>35.00</RegistrationFee></Player>
+    <Player PlayerID="P005"><Name>Haziq Rahman</Name><Club>Samarahan Smashers</Club><Category>Men Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P006"><Name>Farhan Azmi</Name><Club>Samarahan Smashers</Club><Category>Men Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P007"><Name>Melissa Ting</Name><Club>Borneo Paddle Club</Club><Category>Women Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P008"><Name>Cheryl Wong</Name><Club>Borneo Paddle Club</Club><Category>Women Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P009"><Name>Amir Hakim</Name><Club>Sentosa Pickleball Crew</Club><Category>Mixed Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P010"><Name>Nadia Karim</Name><Club>Sentosa Pickleball Crew</Club><Category>Mixed Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P011"><Name>Jason Lau</Name><Club>UNIMAS Pickleball Club</Club><Category>Men Doubles</Category><Status>Pending</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P012"><Name>Kevin Ong</Name><Club>UNIMAS Pickleball Club</Club><Category>Men Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P013"><Name>Siti Hajar</Name><Club>Kuching Pickleball Community</Club><Category>Women Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P014"><Name>Rebecca Tan</Name><Club>Kuching Pickleball Community</Club><Category>Women Doubles</Category><Status>Withdrawn</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P015"><Name>Faris Danish</Name><Club>Samarahan Smashers</Club><Category>Mixed Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P016"><Name>Alia Nasuha</Name><Club>Samarahan Smashers</Club><Category>Mixed Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P017"><Name>Ryan Chai</Name><Club>Borneo Paddle Club</Club><Category>Men Singles</Category><Status>Pending</Status><RegistrationFee>35.00</RegistrationFee></Player>
+    <Player PlayerID="P018"><Name>Sarah Lim</Name><Club>Borneo Paddle Club</Club><Category>Women Singles</Category><Status>Confirmed</Status><RegistrationFee>35.00</RegistrationFee></Player>
+    <Player PlayerID="P019"><Name>Imran Yusuf</Name><Club>Sentosa Pickleball Crew</Club><Category>Men Singles</Category><Status>Confirmed</Status><RegistrationFee>35.00</RegistrationFee></Player>
+    <Player PlayerID="P020"><Name>Dayang Aisyah</Name><Club>Sentosa Pickleball Crew</Club><Category>Women Singles</Category><Status>Confirmed</Status><RegistrationFee>35.00</RegistrationFee></Player>
+    <Player PlayerID="P021"><Name>Zulfadli Roslan</Name><Club>UNIMAS Pickleball Club</Club><Category>Mixed Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P022"><Name>Joanne Sim</Name><Club>UNIMAS Pickleball Club</Club><Category>Mixed Doubles</Category><Status>Confirmed</Status><RegistrationFee>45.00</RegistrationFee></Player>
+    <Player PlayerID="P023"><Name>Wong Jun Hao</Name><Club>Kuching Pickleball Community</Club><Category>Men Singles</Category><Status>Withdrawn</Status><RegistrationFee>35.00</RegistrationFee></Player>
+    <Player PlayerID="P024"><Name>Nur Athirah</Name><Club>Samarahan Smashers</Club><Category>Women Singles</Category><Status>Confirmed</Status><RegistrationFee>35.00</RegistrationFee></Player>
+  </Players>
+
+  <!-- MATCH/SCHEDULE DATA: read by Dashboard, Schedule, Results and Excel export. -->
+  <Matches>
+    <Match MatchID="M001"><Date>2026-09-19</Date><Time>08:30</Time><Court>Court 1</Court><Category>Men Singles</Category><Participant1>Adam Firdaus</Participant1><Participant2>Daniel Lee</Participant2><Status>Completed</Status><Score>11-8, 11-9</Score><Winner>Adam Firdaus</Winner></Match>
+    <Match MatchID="M002"><Date>2026-09-19</Date><Time>08:30</Time><Court>Court 2</Court><Category>Women Singles</Category><Participant1>Aina Sofea</Participant1><Participant2>Sarah Lim</Participant2><Status>Completed</Status><Score>9-11, 11-7, 11-6</Score><Winner>Aina Sofea</Winner></Match>
+    <Match MatchID="M003"><Date>2026-09-19</Date><Time>09:15</Time><Court>Court 1</Court><Category>Men Doubles</Category><Participant1>Haziq Rahman / Farhan Azmi</Participant1><Participant2>Jason Lau / Kevin Ong</Participant2><Status>Scheduled</Status><Score>-</Score><Winner>-</Winner></Match>
+    <Match MatchID="M004"><Date>2026-09-19</Date><Time>09:15</Time><Court>Court 2</Court><Category>Women Doubles</Category><Participant1>Melissa Ting / Cheryl Wong</Participant1><Participant2>Siti Hajar / Partner TBC</Participant2><Status>Scheduled</Status><Score>-</Score><Winner>-</Winner></Match>
+    <Match MatchID="M005"><Date>2026-09-19</Date><Time>10:00</Time><Court>Court 1</Court><Category>Mixed Doubles</Category><Participant1>Amir Hakim / Nadia Karim</Participant1><Participant2>Faris Danish / Alia Nasuha</Participant2><Status>Completed</Status><Score>11-6, 8-11, 11-7</Score><Winner>Amir Hakim / Nadia Karim</Winner></Match>
+    <Match MatchID="M006"><Date>2026-09-19</Date><Time>10:00</Time><Court>Court 2</Court><Category>Mixed Doubles</Category><Participant1>Zulfadli Roslan / Joanne Sim</Participant1><Participant2>Qualifier Pair</Participant2><Status>Scheduled</Status><Score>-</Score><Winner>-</Winner></Match>
+    <Match MatchID="M007"><Date>2026-09-19</Date><Time>11:00</Time><Court>Court 3</Court><Category>Men Singles</Category><Participant1>Imran Yusuf</Participant1><Participant2>Winner M001</Participant2><Status>Scheduled</Status><Score>-</Score><Winner>-</Winner></Match>
+    <Match MatchID="M008"><Date>2026-09-19</Date><Time>11:00</Time><Court>Court 4</Court><Category>Women Singles</Category><Participant1>Dayang Aisyah</Participant1><Participant2>Nur Athirah</Participant2><Status>Scheduled</Status><Score>-</Score><Winner>-</Winner></Match>
+    <Match MatchID="M009"><Date>2026-09-19</Date><Time>13:30</Time><Court>Centre Court</Court><Category>Men Doubles</Category><Participant1>Winner M003</Participant1><Participant2>Seeded Pair A</Participant2><Status>Scheduled</Status><Score>-</Score><Winner>-</Winner></Match>
+    <Match MatchID="M010"><Date>2026-09-19</Date><Time>14:30</Time><Court>Centre Court</Court><Category>Women Doubles</Category><Participant1>Winner M004</Participant1><Participant2>Seeded Pair B</Participant2><Status>Scheduled</Status><Score>-</Score><Winner>-</Winner></Match>
+    <Match MatchID="M011"><Date>2026-09-19</Date><Time>15:30</Time><Court>Centre Court</Court><Category>Mixed Doubles</Category><Participant1>Winner M005</Participant1><Participant2>Winner M006</Participant2><Status>Scheduled</Status><Score>-</Score><Winner>-</Winner></Match>
+    <Match MatchID="M012"><Date>2026-09-19</Date><Time>17:00</Time><Court>Centre Court</Court><Category>Open Exhibition</Category><Participant1>Club Captains Team A</Participant1><Participant2>Club Captains Team B</Participant2><Status>Scheduled</Status><Score>-</Score><Winner>-</Winner></Match>
+  </Matches>
+</PickleballTournament>

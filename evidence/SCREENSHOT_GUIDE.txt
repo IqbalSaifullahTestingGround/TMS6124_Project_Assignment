@@ -1,0 +1,66 @@
+TMS6124 PROJECT - EXACT SCREENSHOT EVIDENCE CHECKLIST
+=====================================================
+
+Use the live GitHub Pages website for the final screenshots whenever possible.
+Keep the browser address bar visible for publishing evidence.
+
+TASK 1 - XML DATA MODEL & PARSING
+---------------------------------
+[ ] 1. Open xml/pickleball.xml in the browser and capture the XML structure showing Tournament, Players and Matches.
+[ ] 2. Open Dashboard and capture the loaded tournament name + summary cards.
+     Evidence point: proves original XML was fetched, parsed and read into the DOM.
+
+TASK 2 - XML DOM CRUD
+---------------------
+[ ] 3. CREATE - Players -> + Add Player -> fill P025 -> Save Player.
+     Capture the success message and P025 visible in the table.
+
+[ ] 4. READ - Search for P025 or filter a category.
+     Capture the filtered table.
+
+[ ] 5. UPDATE - Edit P025 and change Status or Club.
+     Capture the success message and updated row.
+
+[ ] 6. DELETE - Delete a different test player (or P025 after other evidence).
+     First capture the confirmation popup if possible.
+     Then capture the DELETE success message and table after removal.
+
+TASK 3 - SERIALIZE & PERSIST / SAVE
+-----------------------------------
+[ ] 7. After CREATE/UPDATE, open Data Tools.
+     Capture the XMLSerializer Preview showing the latest player data.
+
+[ ] 8. Click Download pickleball_updated.xml.
+     Capture browser download evidence if available.
+
+[ ] 9. Open the downloaded pickleball_updated.xml in the browser/editor.
+     Capture the changed record to prove preservation.
+
+[ ] 10. Refresh the live site OR use Import Saved XML.
+      Capture the preserved changed record after reload/import.
+
+[ ] 11. Optional extra: click Export Excel and capture Pickleball_Tournament_Data.xlsx open in Excel,
+      showing the Players sheet with current XML DOM data.
+
+TASK 4 - RESPONSIVE INTERFACE & TWO THEMES
+------------------------------------------
+[ ] 12. Desktop Dashboard using Court Light theme.
+[ ] 13. Switch Theme -> Sunrise Rally and capture the same or Players view.
+[ ] 14. Use browser Developer Tools mobile device mode and capture a mobile view with navigation/layout visible.
+[ ] 15. Capture Player Management showing clear labels, buttons and responsive table area.
+
+TASK 5 - VALIDATION, OPTIMISATION & PUBLISHING
+----------------------------------------------
+[ ] 16. W3C HTML validation result for the live index.html.
+[ ] 17. W3C CSS validation result for css/style.css.
+[ ] 18. Accessibility checker result for the live site; address relevant issues first.
+[ ] 19. Image optimisation: capture evidence/optimisation/pickleball-mark-before.svg and
+      images/pickleball-mark.svg file sizes, or use the included optimisation-evidence.txt.
+[ ] 20. GitHub repository screenshot showing project files.
+[ ] 21. GitHub Pages Settings screenshot showing deployment enabled.
+[ ] 22. Final live URL screenshot showing the published system working.
+
+REPORT TIP
+----------
+Put 1-2 screenshots per task in the main project report. The remaining screenshots can stay in the evidence folders.
+Do not fabricate validation screenshots. Run the validators after the site is live and use the actual results.

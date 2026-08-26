@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+LECTURER / PAIR GUIDE FOR THIS HTML FILE
+File: index.html
+======================================================================
+This project is a SINGLE-PAGE APPLICATION. "Dashboard", "Players",
+"Schedule", "Results" and "Data Tools" are separate <section> views inside
+this one HTML file. JavaScript showView() hides/shows the relevant section.
+
+QUICK CHANGE MAP
+- Website title / meta description : <head> below
+- Top logo / navigation            : <header class="site-header">
+- Dashboard content/layout         : #dashboardView
+- Player table / filters / buttons : #playersView
+- Match schedule table             : #scheduleView
+- Public result cards container    : #resultsView
+- XML export/import/Excel tools    : #dataToolsView
+- Add/Edit player form fields      : #playerDialog
+- Footer wording                   : .site-footer
+
+IMPORTANT: Most live tournament values are NOT typed into this HTML. They are
+read from xml/pickleball.xml by js/app.js and inserted into placeholder IDs
+such as #statPlayers, #playerTableBody and #matchTableBody.
+======================================================================
+-->
+<html lang="en">
+<head>
+  <!-- Character encoding: keep UTF-8 so names/symbols display correctly. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive XML DOM CRUD-based Pickleball Tournament Management System for the Sarawak Inter-Club Pickleball Championship 2026.">
+  <title>Pickleball Tournament Manager</title>
+  <link rel="icon" href="images/pickleball-mark.svg" type="image/svg+xml">
+  <!-- MAIN THEME: change most colours/layout in css/style.css. -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- SECOND THEME: JavaScript enables this stylesheet when Sunrise Rally is selected. -->
+  <link id="themeStylesheet" rel="stylesheet" href="css/theme2.css" disabled>
+  <!--
+    OPTIONAL EXCEL LIBRARY: SheetJS enables client-side .xlsx export.
+    "async" is intentional: the core XML application does NOT wait for this CDN file.
+    If internet/CDN is unavailable, XML CRUD still loads and only Excel export is unavailable.
+    If changing/removing Excel export, this is the external library reference to edit.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" async></script>
+  <!-- PROJECT LOGIC: XML load/parse, CRUD, render, serialize, import/export and navigation. -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- HEADER: brand, navigation and theme selector. Change menu labels here. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#dashboard" aria-label="Pickleball Tournament Manager home">
+        <img src="images/pickleball-mark.svg" alt="" width="44" height="44">
+        <span>
+          <strong>Pickleball Manager</strong>
+          <small>Sarawak Championship 2026</small>
+        </span>
+      </a>
+
+      <button class="mobile-nav-button" id="mobileNavButton" type="button" aria-expanded="false" aria-controls="mainNav">
+        <span aria-hidden="true">☰</span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+
+      <!-- NAVIGATION: data-view values MUST match names handled by showView() in js/app.js. -->
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <button type="button" class="nav-link active" data-view="dashboard">Dashboard</button>
+        <button type="button" class="nav-link" data-view="players">Players</button>
+        <button type="button" class="nav-link" data-view="schedule">Schedule</button>
+        <button type="button" class="nav-link" data-view="results">Results</button>
+        <button type="button" class="nav-link" data-view="dataTools">Data Tools</button>
+      </nav>
+
+      <div class="header-actions">
+        <label class="theme-label" for="themeSelect">Theme</label>
+        <select id="themeSelect" aria-label="Choose website theme">
+          <option value="court">Court Light</option>
+          <option value="sunrise">Sunrise Rally</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" tabindex="-1">
+    <!-- JavaScript writes CRUD/import/export feedback here. aria-live helps screen-reader users. -->
+    <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+
+    <!-- DASHBOARD VIEW
+         PURPOSE: overview of XML data (counts, upcoming matches, players grouped by club).
+         DATA: filled by renderDashboard() in js/app.js.
+         CHANGE CONTENT: edit this section; CHANGE DATA LOGIC: renderDashboard(). -->
+    <section id="dashboardView" class="page-view active" aria-labelledby="dashboardHeading">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">XML DOM CRUD Prototype</p>
+          <h1 id="dashboardHeading">Tournament control, kept simple.</h1>
+          <p id="tournamentSummary">Loading tournament data from XML...</p>
+          <div class="hero-actions">
+            <button type="button" class="button primary" data-view-jump="players">Manage Players</button>
+            <button type="button" class="button secondary" data-view-jump="schedule">View Schedule</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="court-lines">
+            <span class="ball-dot"></span>
+            <span class="paddle-shape paddle-one"></span>
+            <span class="paddle-shape paddle-two"></span>
+          </div>
+        </div>
+      </div>
+
+      <section class="dashboard-section" aria-labelledby="summaryHeading">
+        <div class="section-heading-row">
+          <div>
+            <p class="eyebrow">Live XML DOM</p>
+            <h2 id="summaryHeading">Tournament Summary</h2>
+          </div>
+          <span id="dataSourceBadge" class="badge">Loading...</span>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>Players</span><strong id="statPlayers">0</strong><small>Total records</small></article>
+          <article class="stat-card"><span>Confirmed</span><strong id="statConfirmed">0</strong><small>Ready to compete</small></article>
+          <article class="stat-card"><span>Clubs</span><strong id="statClubs">0</strong><small>Participating clubs</small></article>
+          <article class="stat-card"><span>Matches</span><strong id="statMatches">0</strong><small>Schedule records</small></article>
+        </div>
+      </section>
+
+      <div class="dashboard-columns">
+        <section class="content-card" aria-labelledby="upcomingHeading">
+          <div class="card-heading"><h2 id="upcomingHeading">Upcoming Matches</h2><span class="mini-label">Next on court</span></div>
+          <div id="upcomingMatches" class="stack-list"></div>
+        </section>
+
+        <section class="content-card" aria-labelledby="clubHeading">
+          <div class="card-heading"><h2 id="clubHeading">Players by Club</h2><span class="mini-label">Grouped XML data</span></div>
+          <div id="clubSummary" class="club-summary"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- PLAYERS VIEW
+         PURPOSE: required XML DOM CRUD interface and required Confirmed-by-category filter.
+         DATA TABLE: rendered by renderPlayers().
+         CREATE/UPDATE form: #playerDialog near bottom of file. -->
+    <section id="playersView" class="page-view" aria-labelledby="playersHeading" hidden>
+      <div class="page-title-row">
+        <div>
+          <p class="eyebrow">Create • Read • Update • Delete</p>
+          <h1 id="playersHeading">Player Management</h1>
+          <p>Every change below updates the in-memory XML DOM first.</p>
+        </div>
+        <button type="button" id="addPlayerButton" class="button primary">+ Add Player</button>
+      </div>
+
+      <section class="filter-panel" aria-labelledby="filterHeading">
+        <h2 id="filterHeading" class="sr-only">Player filters</h2>
+        <div class="filter-grid">
+          <label>Search
+            <input id="playerSearch" type="search" placeholder="ID, name or club" autocomplete="off">
+          </label>
+          <label>Category
+            <select id="categoryFilter"><option value="">All categories</option></select>
+          </label>
+          <label>Status
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Pending">Pending</option>
+              <option value="Withdrawn">Withdrawn</option>
+            </select>
+          </label>
+          <label>Club
+            <select id="clubFilter"><option value="">All clubs</option></select>
+          </label>
+        </div>
+        <div class="filter-actions">
+          <button type="button" id="clearFiltersButton" class="button ghost">Clear Filters</button>
+          <span id="playerCountLabel" class="mini-label">0 players shown</span>
+        </div>
+      </section>
+
+      <section class="table-card" aria-labelledby="playerTableHeading">
+        <div class="card-heading">
+          <h2 id="playerTableHeading">Player Records</h2>
+          <div class="table-actions">
+            <button type="button" id="exportExcelButton" class="button secondary">Export to Excel</button>
+            <button type="button" id="exportXmlButton" class="button secondary">Export Updated XML</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">Player records loaded from the current XML DOM</caption>
+            <thead>
+              <tr>
+                <th scope="col">Player ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Club</th>
+                <th scope="col">Category</th>
+                <th scope="col">Status</th>
+                <th scope="col">Fee (RM)</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="playerTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-card confirmed-filter-card" aria-labelledby="confirmedFilterHeading">
+        <div class="card-heading">
+          <div>
+            <h2 id="confirmedFilterHeading">Confirmed Players by Competition Category</h2>
+            <p>Assignment filter requirement: only Confirmed players from the selected XML category are displayed.</p>
+          </div>
+          <label class="inline-select">Category
+            <select id="confirmedCategoryFilter"></select>
+          </label>
+        </div>
+        <div id="confirmedCategoryResults" class="compact-grid"></div>
+      </section>
+    </section>
+
+    <!-- SCHEDULE VIEW
+         PURPOSE: display <Match> records from the XML DOM.
+         DATA: filled by renderSchedule() in js/app.js. -->
+    <section id="scheduleView" class="page-view" aria-labelledby="scheduleHeading" hidden>
+      <div class="page-title-row">
+        <div>
+          <p class="eyebrow">Court Operations</p>
+          <h1 id="scheduleHeading">Match Schedule</h1>
+          <p>Schedule records are read directly from <code>&lt;Matches&gt;</code> in the XML DOM.</p>
+        </div>
+      </div>
+      <section class="table-card">
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">Pickleball match schedule</caption>
+            <thead><tr><th scope="col">Match</th><th scope="col">Time</th><th scope="col">Court</th><th scope="col">Category</th><th scope="col">Match-up</th><th scope="col">Status</th></tr></thead>
+            <tbody id="matchTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- RESULTS VIEW
+         PURPOSE: public spectator view of completed matches/winners.
+         DATA: filled by renderResults() in js/app.js. -->
+    <section id="resultsView" class="page-view" aria-labelledby="resultsHeading" hidden>
+      <div class="page-title-row">
+        <div>
+          <p class="eyebrow">Public Tournament View</p>
+          <h1 id="resultsHeading">Published Results</h1>
+          <p>Completed matches and winners are presented in a spectator-friendly view.</p>
+        </div>
+      </div>
+      <div id="resultsGrid" class="results-grid"></div>
+    </section>
+
+    <!-- DATA TOOLS VIEW
+         PURPOSE: Task 3 evidence (XMLSerializer + download/re-import) plus extra Excel export.
+         FUNCTIONS: exportUpdatedXml(), importXmlFile(), exportToExcel(), resetToOriginalXml(). -->
+    <section id="dataToolsView" class="page-view" aria-labelledby="dataToolsHeading" hidden>
+      <div class="page-title-row">
+        <div>
+          <p class="eyebrow">Serialize • Preserve • Reload</p>
+          <h1 id="dataToolsHeading">XML Data Tools</h1>
+          <p>These tools demonstrate the complete XML DOM workflow required by the project.</p>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <article class="tool-card">
+          <span class="tool-number">1</span>
+          <h2>Export Updated XML</h2>
+          <p>Uses <code>XMLSerializer</code> to convert the current XML DOM back to text and download it.</p>
+          <button type="button" id="toolsExportXmlButton" class="button primary">Download pickleball_updated.xml</button>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-number">2</span>
+          <h2>Import Saved XML</h2>
+          <p>Reload a previously exported XML file and continue working with the preserved data.</p>
+          <label class="file-input-label" for="xmlImportInput">Choose XML file</label>
+          <input id="xmlImportInput" type="file" accept=".xml,text/xml,application/xml">
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-number">3</span>
+          <h2>Export Excel Workbook</h2>
+          <p>Creates an Excel workbook containing Tournament Info, Players and Matches from the current XML DOM.</p>
+          <button type="button" id="toolsExportExcelButton" class="button secondary">Download Excel (.xlsx)</button>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-number">4</span>
+          <h2>Reset Original XML</h2>
+          <p>Clears the browser-saved copy and reloads the original <code>xml/pickleball.xml</code> file.</p>
+          <button type="button" id="resetXmlButton" class="button danger-outline">Reset to Original</button>
+        </article>
+      </div>
+
+      <section class="content-card" aria-labelledby="serializerHeading">
+        <div class="card-heading">
+          <div>
+            <h2 id="serializerHeading">XMLSerializer Preview</h2>
+            <p>This preview is generated from the current in-memory XML DOM.</p>
+          </div>
+          <button type="button" id="refreshSerializerButton" class="button ghost">Refresh Preview</button>
+        </div>
+        <pre id="serializerPreview" class="xml-preview" tabindex="0" aria-label="Serialized XML preview"></pre>
+      </section>
+
+      <section class="workflow-strip" aria-label="XML DOM workflow">
+        <div><strong>1</strong><span>Load XML</span></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>2</strong><span>DOMParser</span></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>3</strong><span>CRUD DOM</span></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>4</strong><span>XMLSerializer</span></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>5</strong><span>Save / Export</span></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- PLAYER FORM DIALOG
+       PURPOSE: one reusable form for CREATE and UPDATE.
+       JavaScript switches #formMode between "create" and "update".
+       IF ADDING A PLAYER FIELD: add input here, add XML element in createPlayerNode(),
+       update it in updatePlayerNode(), display it in renderPlayers(), and include in Excel if wanted. -->
+  <dialog id="playerDialog" aria-labelledby="playerDialogTitle">
+    <form id="playerForm" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">XML DOM Player Record</p><h2 id="playerDialogTitle">Add Player</h2></div>
+        <button type="button" id="closePlayerDialogButton" class="icon-button" aria-label="Close player form">×</button>
+      </div>
+
+      <input type="hidden" id="formMode" value="create">
+      <div class="form-grid">
+        <label>Player ID
+          <input id="playerIdInput" name="PlayerID" required pattern="P[0-9]{3}" placeholder="P025">
+          <small>Format: P followed by 3 digits.</small>
+        </label>
+        <label>Player Name
+          <input id="playerNameInput" name="Name" required maxlength="80">
+        </label>
+        <label>Club
+          <select id="playerClubInput" name="Club" required></select>
+        </label>
+        <label>Category
+          <select id="playerCategoryInput" name="Category" required></select>
+        </label>
+        <label>Status
+          <select id="playerStatusInput" name="Status" required>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Pending">Pending</option>
+            <option value="Withdrawn">Withdrawn</option>
+          </select>
+        </label>
+        <label>Registration Fee (RM)
+          <input id="playerFeeInput" name="RegistrationFee" type="number" min="0" step="0.01" required>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancelPlayerButton" class="button ghost">Cancel</button>
+        <button type="submit" class="button primary">Save Player</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- FOOTER: static project description only; safe to edit wording here. -->
+  <footer class="site-footer">
+    <div>
+      <strong>Pickleball Tournament Manager</strong>
+      <span>XML DOM CRUD-Based Web Authoring Project</span>
+    </div>
+    <p>Built with semantic HTML5, responsive CSS, JavaScript XML DOM and browser-based export tools.</p>
+  </footer>
+
+  <noscript>
+    <div class="noscript-message">JavaScript is required because this project loads and manipulates XML through the browser XML DOM.</div>
+  </noscript>
+</body>
+</html>

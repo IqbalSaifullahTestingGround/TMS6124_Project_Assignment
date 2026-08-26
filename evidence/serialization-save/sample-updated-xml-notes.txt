@@ -1,0 +1,10 @@
+SAMPLE UPDATED XML INCLUDED
+===========================
+
+xml/pickleball_updated.xml is included as an example of a preserved modified DOM.
+Compared with the original pickleball.xml:
+- Player P004 status is changed from Pending to Confirmed.
+- Player P025 (Demo Export Player) is added.
+
+During the actual presentation/evidence capture, perform CRUD in the live interface and use the
+Download Updated XML button so the lecturer can see that XMLSerializer exports the current DOM.

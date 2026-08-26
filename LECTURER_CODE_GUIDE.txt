@@ -1,0 +1,223 @@
+TMS6124 PROJECT - LECTURER CODE EXPLANATION / VIVA GUIDE
+=======================================================
+Use CTRL+F in js/app.js to find the function names below. The code itself also contains
+"LECTURER NOTE" comments above every major function.
+
+A. MOST IMPORTANT ASSIGNMENT QUESTIONS
+--------------------------------------
+Q: Where is XML loaded?
+A: loadOriginalXml(). It uses fetch(XML_URL), response.text(), then parseXmlText().
+
+Q: Where is DOMParser used?
+A: parseXmlText(). It calls new DOMParser().parseFromString(xmlText, "application/xml").
+
+Q: Prove CRUD changes XML DOM, not just HTML.
+A:
+- CREATE: createPlayerNode() uses xmlDoc.createElement(), setAttribute(), appendChild().
+- UPDATE: updatePlayerNode() finds the existing <Player> node and changes child textContent.
+- DELETE: deletePlayerNode() finds the <Player> node then calls player.remove().
+The table is then rebuilt by refreshAllViews()/renderPlayers().
+
+Q: Where is READ?
+A: getPlayerNodes(), findPlayerById(), renderPlayers(), renderDashboard(),
+renderConfirmedCategoryPlayers(), renderSchedule() and renderResults() read xmlDoc.
+
+Q: Where is XMLSerializer used?
+A: serializeCurrentXml(). exportUpdatedXml() calls it and downloads pickleball_updated.xml.
+
+Q: How are changes preserved on GitHub Pages?
+A: Main assignment method = XMLSerializer -> downloadable updated XML file.
+Extra convenience = localStorage via autosaveBrowserCopy(). A saved XML can be reloaded with importXmlFile().
+
+Q: Why not save directly back into GitHub?
+A: GitHub Pages is static hosting. Browser JavaScript cannot directly rewrite repository files.
+The project uses the assignment-approved download/export persistence method.
+
+Q: Does Excel become the database?
+A: No. exportToExcel() reads the CURRENT XML DOM and creates a reporting workbook only.
+XML DOM remains the primary data source and XML export remains the required persistence method.
+
+Q: Where are the two CSS themes?
+A: Court Light = css/style.css. Sunrise Rally = css/theme2.css. applyTheme() enables/disables theme2.css.
+
+Q: How is the website responsive?
+A: css/style.css uses Grid/Flexbox plus @media (max-width: 980px) and @media (max-width: 700px).
+
+Q: Accessibility examples?
+A: semantic header/nav/main/section/footer, skip link, labels tied to inputs,
+keyboard-native buttons/selects, aria-live status messages, focus-visible outlines,
+alt handling for decorative logo, readable contrast and prefers-reduced-motion rule.
+
+
+B. FUNCTION QUICK REFERENCE
+---------------------------
+childText(parent, tagName)
+  Reads one XML child element's text.
+
+createTextElement(tagName, value)
+  Makes a new XML element for CREATE.
+
+escapeHtml(value)
+  Safely escapes XML text before innerHTML output.
+
+showMessage(text, type)
+  Shows accessible feedback after user actions.
+
+serializeCurrentXml()
+  XMLSerializer -> current XML text. Task 3 core.
+
+autosaveBrowserCopy()
+  Extra localStorage copy of serialized XML.
+
+downloadTextFile()
+  Generic browser download helper for XML.
+
+getPlayerNodes()
+  Returns Player XML nodes from xmlDoc.
+
+getMatchNodes()
+  Returns Match XML nodes from xmlDoc.
+
+findPlayerById(playerId)
+  Looks up a Player by unique PlayerID attribute.
+
+parseXmlText(xmlText)
+  DOMParser -> XML Document; rejects malformed XML.
+
+loadOriginalXml()
+  fetch() original XML and set xmlDoc.
+
+initializeXmlData()
+  Restore local saved XML if available; otherwise original XML.
+
+refreshAllViews()
+  Rebuilds all data-based interface sections after XML changes.
+
+renderDashboard()
+  Tournament summary, stats, upcoming matches, grouping by club.
+
+countPlayersByClub()
+  Helper for grouping/counting club members.
+
+populateSelectOptions()
+  Builds club/category dropdowns from XML master lists.
+
+renderPlayers()
+  READ + search/filter + player table rendering from XML DOM.
+
+renderConfirmedCategoryPlayers()
+  Required filter: selected category + Status == Confirmed.
+
+renderSchedule()
+  Displays Match XML records.
+
+renderResults()
+  Displays Completed match results/winners.
+
+updateSerializerPreview()
+  Shows serialized current XML in Data Tools.
+
+openCreatePlayerDialog()
+  Prepares form for CREATE.
+
+openEditPlayerDialog(playerId)
+  Reads an XML player into form for UPDATE.
+
+getNextPlayerId()
+  Suggests next P### ID from current XML.
+
+handlePlayerFormSubmit(event)
+  Reads form and sends to CREATE or UPDATE.
+
+createPlayerNode(data)
+  CREATE <Player> XML node and child nodes.
+
+updatePlayerNode(data)
+  UPDATE existing XML node values.
+
+deletePlayerNode(playerId)
+  DELETE XML node after confirm().
+
+exportUpdatedXml()
+  Task 3: serialize and download pickleball_updated.xml.
+
+importXmlFile(file)
+  Reload exported XML and use it as current xmlDoc.
+
+resetToOriginalXml()
+  Clear local copy and fetch original XML again.
+
+exportToExcel()
+  Extra: create .xlsx sheets from current XML DOM with SheetJS.
+
+showView(viewName)
+  Single-page navigation: hide/show section views.
+
+applyTheme(themeName)
+  Enables second stylesheet and remembers theme.
+
+attachEvents()
+  Connects all buttons, filters and form controls to functions.
+
+startApplication()
+  Main startup sequence.
+
+
+C. IF LECTURER ASKS "WHERE WOULD YOU CHANGE..."
+-------------------------------------------------
+Tournament name/date/venue/organiser:
+  xml/pickleball.xml -> <Tournament>
+
+Starter players:
+  xml/pickleball.xml -> <Players>
+
+Starter matches/results:
+  xml/pickleball.xml -> <Matches>
+
+Allowed clubs/categories:
+  xml/pickleball.xml -> <Clubs> / <Categories>
+
+Website wording/layout:
+  index.html
+
+Court Light colours:
+  css/style.css -> :root variables
+
+Sunrise Rally colours:
+  css/theme2.css -> :root variables
+
+Mobile layout:
+  css/style.css -> @media sections near bottom
+
+Player form fields:
+  index.html -> #playerDialog AND relevant functions in js/app.js
+
+XML filename/path:
+  js/app.js -> XML_URL
+
+Updated XML download filename:
+  js/app.js -> exportUpdatedXml()
+
+Excel filename/sheets:
+  js/app.js -> exportToExcel()
+
+Which result status is public:
+  js/app.js -> renderResults()
+
+Navigation pages:
+  index.html navigation + section; js/app.js -> showView()
+
+
+D. SIMPLE 60-SECOND PROJECT EXPLANATION
+---------------------------------------
+"The website loads pickleball.xml using fetch and parses it into an XML DOM using
+DOMParser. All player Create, Read, Update and Delete operations work directly on
+Player nodes inside that XML DOM. After each CRUD action, the HTML interface is
+re-rendered from the current XML DOM. For persistence, XMLSerializer converts the
+modified DOM back to XML text and the user can download pickleball_updated.xml.
+The saved XML can also be imported again. GitHub Pages is static, so download/export
+is used instead of rewriting the repository file. The project also has responsive
+semantic HTML, two CSS themes, schedule/results views, accessibility practices and
+an extra Excel export that reads the current XML DOM."
+
+END OF GUIDE

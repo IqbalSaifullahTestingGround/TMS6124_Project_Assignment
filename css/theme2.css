@@ -1,0 +1,44 @@
+/*
+======================================================================
+SECOND CSS THEME - SUNRISE RALLY
+File: css/theme2.css
+======================================================================
+This file is normally disabled. applyTheme() in js/app.js enables it when the
+user selects "Sunrise Rally". It loads AFTER style.css, so these values/rules
+override Theme 1 through the CSS cascade.
+
+WHERE TO CHANGE:
+- Theme colours: edit the :root variables below.
+- Orange hero: edit .hero-art.
+- Theme nav highlight: edit .nav-link rule.
+- Secondary button colour: edit .button.secondary.
+- XML preview dark colour: edit .xml-preview.
+
+Do not duplicate all layout CSS here unless the second theme needs a genuinely
+different layout. Keeping only overrides makes the two-theme implementation easy
+to explain to the lecturer.
+======================================================================
+*/
+
+:root {
+  --bg: #fffaf4;
+  --surface: #ffffff;
+  --surface-soft: #fff1df;
+  --surface-blue: #fff4e8;
+  --text: #3c291f;
+  --muted: #80695d;
+  --border: #eedfd4;
+  --primary: #e76f2e;
+  --primary-dark: #b94d18;
+  --secondary: #a6539d;
+  --accent: #f2d638;
+  --danger: #b43a3a;
+  --warning: #936000;
+  --shadow: 0 12px 34px rgba(118, 67, 32, 0.08);
+}
+
+.hero-panel { background: linear-gradient(135deg, #ffffff 0%, #fff7ed 55%, #fff0df 100%); }
+.hero-art { background: linear-gradient(145deg, #ef7d3c 0%, #f49a48 55%, #f7b55a 100%); }
+.nav-link:hover, .nav-link.active { background: #fff1df; color: var(--primary-dark); }
+.button.secondary { background: #fbf0f8; border-color: #ead3e5; color: #88417f; }
+.xml-preview { background: #2d1c16; color: #ffe6d4; }

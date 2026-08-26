@@ -1,0 +1,17 @@
+BEFORE SUBMISSION - 5 THINGS YOU STILL MUST DO
+==============================================
+
+1. Fill in both student names, matric numbers and team name in README.txt and project-report-editable.html / project-report.pdf.
+2. Publish the project to GitHub Pages and add the actual live URL.
+3. Run W3C HTML, W3C CSS and accessibility validation on the live project; fix relevant issues and save real screenshots.
+4. Capture the CRUD, XMLSerializer/save, responsive/theme and publishing screenshots listed in evidence/SCREENSHOT_GUIDE.txt.
+5. Replace the screenshot placeholders in the project report, attach the official course cover page, and rename the final ZIP to Project_<TeamName>.zip.
+
+Everything else in this ZIP is the completed project source and prepared submission structure.
+
+
+PAIR STUDY TIP
+==============
+Before presentation/marking, both partners should read PAGE_AND_FEATURE_GUIDE.txt and
+LECTURER_CODE_GUIDE.txt. The actual HTML/CSS/JavaScript/XML source files also contain
+inline lecturer notes and "where to change" comments.

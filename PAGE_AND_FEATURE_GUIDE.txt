@@ -1,0 +1,225 @@
+TMS6124 PAIR PROJECT - PAGE / VIEW AND FEATURE GUIDE
+===================================================
+Project: Sporty Pickleball Tournament Manager
+
+IMPORTANT FIRST POINT
+---------------------
+This project uses ONE HTML file (index.html), but it behaves like a multi-page system.
+The five "pages" are separate <section> views. JavaScript function showView() displays
+one section and hides the others. This works well on GitHub Pages and keeps navigation simple.
+
+Use this guide when discussing the project with your pair or lecturer.
+
+
+1. DASHBOARD / HOME
+-------------------
+Navigation button: Dashboard
+HTML section ID : dashboardView
+JavaScript       : renderDashboard()
+Purpose:
+- First page/overview of the tournament.
+- Proves that XML was loaded because player, club and match totals are calculated from xmlDoc.
+- Shows tournament name, venue and date from <Tournament>.
+- Shows upcoming scheduled matches from <Matches>.
+- Groups/counts players by Club from <Players>.
+
+Good lecturer demo:
+1. Open Dashboard.
+2. Point to the "Live XML DOM" badge and totals.
+3. Explain that renderDashboard() reads current XML nodes, not hard-coded numbers.
+4. Add/delete a player in Players, return here, and show the total changes.
+
+Where to change:
+- Static wording/layout: index.html -> #dashboardView
+- Data logic: js/app.js -> renderDashboard()
+- Appearance: css/style.css -> .hero-panel, .stat-grid, .dashboard-columns
+
+
+2. PLAYERS / PLAYER MANAGEMENT
+------------------------------
+Navigation button: Players
+HTML section ID : playersView
+Main JavaScript : renderPlayers(), createPlayerNode(), updatePlayerNode(), deletePlayerNode()
+Purpose:
+- Main CRUD page required by Task 2.
+- Reads player records from XML DOM.
+- Search/filter by ID/name/club/category/status.
+- CREATE new Player XML node.
+- UPDATE existing Player XML node.
+- DELETE Player XML node after confirmation.
+- Exports current XML and Excel.
+
+The "Confirmed Players by Competition Category" area is especially important.
+Function: renderConfirmedCategoryPlayers()
+Rule: selected Category MUST match AND Status MUST equal "Confirmed".
+This directly satisfies the assignment filtering requirement.
+
+Good lecturer demo:
+CREATE:
+1. Click + Add Player.
+2. Enter data and Save.
+3. Explain createPlayerNode() creates <Player>, sets PlayerID attribute and appends child nodes.
+
+READ:
+1. Search/filter the table.
+2. Explain renderPlayers() loops through getPlayerNodes() from xmlDoc.
+
+UPDATE:
+1. Click Edit.
+2. Change Status/Club and Save.
+3. Explain updatePlayerNode() changes textContent on the existing XML node.
+
+DELETE:
+1. Click Delete.
+2. Show confirmation prompt.
+3. Explain remove() deletes the XML node, then refreshAllViews() rebuilds the HTML.
+
+Where to change:
+- Player table columns / form fields: index.html -> #playersView / #playerDialog
+- CRUD logic: js/app.js -> createPlayerNode(), updatePlayerNode(), deletePlayerNode()
+- Player rendering/filter logic: js/app.js -> renderPlayers()
+- Allowed clubs/categories: xml/pickleball.xml -> <Clubs> and <Categories>
+
+
+3. SCHEDULE
+-----------
+Navigation button: Schedule
+HTML section ID : scheduleView
+JavaScript       : renderSchedule()
+Purpose:
+- Displays the tournament match/schedule records from <Matches> in XML.
+- Shows Match ID, date/time, court, category, participants and status.
+- Demonstrates that XML is also reused for tournament operations beyond player CRUD.
+
+Where to change:
+- Static table headings: index.html -> #scheduleView
+- Data fields/logic: js/app.js -> renderSchedule()
+- Permanent starter match records: xml/pickleball.xml -> <Matches>
+
+
+4. RESULTS
+----------
+Navigation button: Results
+HTML section ID : resultsView
+JavaScript       : renderResults()
+Purpose:
+- Public/spectator-friendly view requested in the case study.
+- Shows ONLY <Match> records where <Status>Completed</Status>.
+- Displays score and winner from XML.
+
+Where to change:
+- Static layout container: index.html -> #resultsView
+- Completed-match rule/card HTML: js/app.js -> renderResults()
+- Result card design: css/style.css -> .results-grid / .result-card
+
+
+5. DATA TOOLS
+-------------
+Navigation button: Data Tools
+HTML section ID : dataToolsView
+Main JavaScript : serializeCurrentXml(), exportUpdatedXml(), importXmlFile(),
+                  resetToOriginalXml(), exportToExcel()
+Purpose:
+- Main Task 3 evidence page.
+- Shows current XMLSerializer output.
+- Downloads current XML DOM as pickleball_updated.xml.
+- Imports a saved XML back into the application.
+- Resets to original XML.
+- Extra: exports current XML DOM to Excel.
+
+GOOD TASK 3 DEMO:
+1. Create or update a player.
+2. Open Data Tools.
+3. Click Refresh Preview and search for the changed PlayerID/name.
+4. Click Download pickleball_updated.xml.
+5. Open that downloaded XML to prove the change is saved.
+6. Import it again using Choose XML File to prove it can be reloaded.
+
+Important GitHub Pages explanation:
+GitHub Pages is static hosting, so browser JavaScript cannot rewrite the XML file in
+the GitHub repository. The assignment explicitly allows Download/Export Updated XML.
+XMLSerializer + download is therefore the main persistence evidence. localStorage is an extra convenience.
+
+
+6. ADD / EDIT PLAYER DIALOG
+---------------------------
+HTML ID          : playerDialog
+JavaScript       : openCreatePlayerDialog(), openEditPlayerDialog(), handlePlayerFormSubmit()
+Purpose:
+- One form is reused for CREATE and UPDATE.
+- Hidden #formMode decides whether Save Player calls CREATE or UPDATE.
+- PlayerID follows P### format and is read-only during UPDATE.
+
+If adding a new field (example: Email), change ALL of these:
+1. xml/pickleball.xml -> add <Email> to each starter Player if required.
+2. index.html -> add Email input to #playerDialog.
+3. js/app.js -> handlePlayerFormSubmit() reads Email.
+4. js/app.js -> createPlayerNode() creates <Email>.
+5. js/app.js -> updatePlayerNode() updates <Email>.
+6. js/app.js -> renderPlayers() displays it if required.
+7. js/app.js -> exportToExcel() includes it if required.
+
+
+7. THEME SELECTOR
+-----------------
+HTML             : #themeSelect
+JavaScript       : applyTheme()
+Theme 1          : css/style.css (Court Light)
+Theme 2          : css/theme2.css (Sunrise Rally)
+Purpose:
+- Satisfies requirement for TWO distinct CSS themes/theme switching.
+- Theme choice is remembered in localStorage.
+
+If changing colours:
+- Court Light: edit :root variables at top of css/style.css.
+- Sunrise Rally: edit :root variables in css/theme2.css.
+
+
+8. EXCEL EXPORT (EXTRA FEATURE)
+-------------------------------
+JavaScript: exportToExcel()
+Library   : SheetJS loaded from jsDelivr CDN in index.html
+Output    : Pickleball_Tournament_Data.xlsx
+Sheets    : Tournament Info, Players, Matches
+Purpose:
+- Convenience/reporting feature.
+- Reads CURRENT xmlDoc, so CRUD changes appear in Excel.
+- Does NOT replace the required XMLSerializer persistence workflow.
+
+If Excel does not work:
+- Check internet connection because SheetJS is loaded from CDN.
+- XML CRUD and XML export should still work without SheetJS.
+
+
+9. FILE RELATIONSHIP - EASY MEMORY MAP
+--------------------------------------
+index.html
+   |-- structure, controls, empty containers
+   |
+   +--> css/style.css -------- Court Light design + responsive layout
+   +--> css/theme2.css ------- Sunrise Rally overrides
+   +--> js/app.js ------------ all XML DOM logic and interactions
+   |       |
+   |       +--> fetch("xml/pickleball.xml")
+   |       +--> DOMParser -> xmlDoc
+   |       +--> CRUD xmlDoc
+   |       +--> XMLSerializer -> updated XML download
+   |       `--> SheetJS -> Excel download
+   |
+   `--> images/pickleball-mark.svg
+
+
+10. WHAT EACH MAJOR FILE IS FOR
+-------------------------------
+index.html                 Website structure and all five views.
+css/style.css              Main light sporty theme + responsive layout.
+css/theme2.css             Second colour theme overrides.
+js/app.js                  XML loading/parsing, CRUD, rendering, export/import, navigation.
+xml/pickleball.xml         Original structured XML dataset loaded at startup.
+xml/pickleball_updated.xml Example/sample updated XML file for submission structure.
+images/pickleball-mark.svg Optimised vector logo.
+README.txt                 How to run/test/publish the project.
+LECTURER_CODE_GUIDE.txt    Quick function-by-function explanation and common viva questions.
+PAGE_AND_FEATURE_GUIDE.txt This file; explains what every view/page is for.
+
+END OF GUIDE
